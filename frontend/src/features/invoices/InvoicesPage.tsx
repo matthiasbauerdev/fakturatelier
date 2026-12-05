@@ -263,7 +263,7 @@ export function InvoicesPage() {
             <Plus className="mr-2 h-4 w-4" />
             Neue Rechnung
           </Button>
-          <DialogContent className="max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-h-[90vh] max-w-[calc(100%-2rem)] overflow-y-auto sm:max-w-4xl">
             <DialogHeader>
               <DialogTitle>{editing ? `Rechnung ${editing.number} bearbeiten` : 'Neue Rechnung'}</DialogTitle>
             </DialogHeader>
