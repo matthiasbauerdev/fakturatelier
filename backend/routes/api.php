@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CatalogItemController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\DocumentTemplateController;
@@ -8,13 +9,18 @@ use App\Http\Controllers\Api\ImportController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\OfferController;
 use App\Http\Controllers\Api\PdfController;
+use App\Http\Controllers\Api\PublicOfferController;
 use App\Http\Controllers\Api\StatisticsController;
+use App\Http\Controllers\Api\TextTemplateController;
 use App\Http\Controllers\Api\WorkspaceController;
 use App\Http\Controllers\Api\YouTrackController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+
+Route::get('/public/offers/{token}', [PublicOfferController::class, 'show']);
+Route::post('/public/offers/{token}/respond', [PublicOfferController::class, 'respond']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -41,13 +47,19 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/import/excel', [ImportController::class, 'store']);
 
     Route::apiResource('customers', CustomerController::class);
+    Route::apiResource('catalog-items', CatalogItemController::class);
+    Route::apiResource('text-templates', TextTemplateController::class);
 
     Route::apiResource('offers', OfferController::class);
     Route::post('/offers/{offer}/accept', [OfferController::class, 'accept']);
     Route::post('/offers/{offer}/reject', [OfferController::class, 'reject']);
+    Route::post('/offers/{offer}/share', [OfferController::class, 'share']);
 
     Route::apiResource('invoices', InvoiceController::class);
     Route::post('/offers/{offer}/generate-invoice', [InvoiceController::class, 'generate']);
+    Route::post('/invoices/{invoice}/storno', [InvoiceController::class, 'storno']);
+    Route::post('/invoices/{invoice}/payments', [InvoiceController::class, 'storePayment']);
+    Route::delete('/invoices/{invoice}/payments/{payment}', [InvoiceController::class, 'destroyPayment']);
 
     Route::get('/offers/{offer}/pdf', [PdfController::class, 'offer']);
     Route::get('/invoices/{invoice}/pdf', [PdfController::class, 'invoice']);

@@ -44,8 +44,9 @@ export function RegisterPage() {
     <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
+          <img src="/logos/logo-3-wordmark.svg" alt="FAKTURatelier" className="mx-auto mb-2 h-12 w-auto" />
           <CardTitle>{t`Registrieren`}</CardTitle>
-          <CardDescription>{t`Erstelle dein MyOffice-Konto`}</CardDescription>
+          <CardDescription>{t`Erstelle dein FAKTURatelier-Konto`}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

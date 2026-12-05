@@ -11,6 +11,7 @@ import { Upload, Save } from 'lucide-react'
 import { ThemeSelector } from '@/shared/theme/ThemeSelector'
 import { useTheme, type ColorTheme, type ThemeMode } from '@/shared/theme/ThemeContext'
 import { WorkspaceAdmin } from './WorkspaceAdmin'
+import { CatalogAdmin } from './CatalogAdmin'
 
 const colorThemeLabels: Record<ColorTheme, string> = {
   default: 'Standard',
@@ -119,6 +120,8 @@ export function SettingsPage() {
       </Card>
 
       <WorkspaceAdmin />
+
+      <CatalogAdmin />
 
       <Card>
         <CardHeader>

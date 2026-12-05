@@ -7,13 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['workspace_id', 'customer_id', 'offer_id', 'number', 'date', 'hourly_rate', 'hours', 'amount', 'status', 'document_template_id', 'custom_fields'])]
+#[Fillable(['workspace_id', 'customer_id', 'offer_id', 'number', 'date', 'due_date', 'hourly_rate', 'hours', 'amount', 'status', 'paid_at', 'storno_of_id', 'storno_reason', 'document_template_id', 'custom_fields'])]
 class Invoice extends Model
 {
     protected function casts(): array
     {
         return [
             'date' => 'date',
+            'due_date' => 'date',
+            'paid_at' => 'datetime',
             'hourly_rate' => 'decimal:2',
             'hours' => 'decimal:2',
             'amount' => 'decimal:2',
@@ -44,5 +46,20 @@ class Invoice extends Model
     public function documentTemplate(): BelongsTo
     {
         return $this->belongsTo(DocumentTemplate::class);
+    }
+
+    public function payments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(InvoicePayment::class);
+    }
+
+    public function stornoOf(): BelongsTo
+    {
+        return $this->belongsTo(Invoice::class, 'storno_of_id');
+    }
+
+    public function stornoDocument(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Invoice::class, 'storno_of_id');
     }
 }

@@ -7,9 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['workspace_id', 'customer_id', 'number', 'date', 'period', 'hourly_rate', 'hours', 'amount', 'status', 'document_template_id', 'custom_fields'])]
+#[Fillable(['workspace_id', 'customer_id', 'number', 'date', 'period', 'hourly_rate', 'hours', 'amount', 'status', 'public_token', 'document_template_id', 'custom_fields'])]
 class Offer extends Model
 {
+    protected static function booted(): void
+    {
+        static::creating(function (Offer $offer) {
+            if (empty($offer->public_token)) {
+                $offer->public_token = (string) \Illuminate\Support\Str::uuid();
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [

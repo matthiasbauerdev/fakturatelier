@@ -15,12 +15,14 @@ const offerStatusMeta: Record<string, { label: string; color: string }> = {
   verschickt: { label: 'Verschickt', color: '#3b82f6' },
   angenommen: { label: 'Angenommen', color: '#22c55e' },
   abgelehnt: { label: 'Abgelehnt', color: '#ef4444' },
+  storniert: { label: 'Storniert', color: '#64748b' },
 }
 
 const invoiceStatusMeta: Record<string, { label: string; color: string }> = {
   vorbereitet: { label: 'Vorbereitet', color: '#f59e0b' },
   verschickt: { label: 'Verschickt', color: '#3b82f6' },
   bezahlt: { label: 'Bezahlt', color: '#22c55e' },
+  storniert: { label: 'Storniert', color: '#64748b' },
 }
 
 const revenueSeries: ChartSeries[] = [

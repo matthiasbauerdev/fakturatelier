@@ -46,4 +46,14 @@ class Workspace extends Model
     {
         return $this->hasMany(DocumentTemplate::class);
     }
+
+    public function catalogItems(): HasMany
+    {
+        return $this->hasMany(CatalogItem::class);
+    }
+
+    public function textTemplates(): HasMany
+    {
+        return $this->hasMany(TextTemplate::class);
+    }
 }

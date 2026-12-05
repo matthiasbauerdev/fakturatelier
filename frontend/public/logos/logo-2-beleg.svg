@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#863bff"/>
+      <stop offset="1" stop-color="#5b21b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g2)"/>
+  <!-- Kassenbon mit gezahnter Unterkante -->
+  <path fill="#ffffff" d="M20 10h24v34l-3 3-3-3-3 3-3-3-3 3-3-3-3 3-3-3z"/>
+  <rect x="25" y="17" width="14" height="3" rx="1.5" fill="#863bff"/>
+  <rect x="25" y="24" width="9" height="3" rx="1.5" fill="#c9b8f5"/>
+  <rect x="25" y="31" width="12" height="3" rx="1.5" fill="#c9b8f5"/>
+  <rect x="25" y="38" width="7" height="3" rx="1.5" fill="#c9b8f5"/>
+</svg>

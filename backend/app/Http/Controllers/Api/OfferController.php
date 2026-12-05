@@ -85,6 +85,7 @@ class OfferController extends Controller
 
         return DB::transaction(function () use ($offer, $validated) {
             $data = [
+                'customer_id' => $validated['customer_id'] ?? $offer->customer_id,
                 'date' => $validated['date'] ?? $offer->date,
                 'period' => $validated['period'] ?? $offer->period,
                 'status' => $validated['status'] ?? $offer->status,
@@ -107,6 +108,10 @@ class OfferController extends Controller
                 $data['hourly_rate'] = $hourlyRate;
                 $data['hours'] = $hours;
                 $data['amount'] = round($hourlyRate * $hours, 2);
+            }
+
+            if (isset($validated['customer_id']) && $validated['customer_id'] !== $offer->customer_id) {
+                $offer->workspace->customers()->findOrFail($validated['customer_id']);
             }
 
             $offer->update($data);
@@ -147,13 +152,25 @@ class OfferController extends Controller
         return response()->json($offer->load(['customer', 'items']));
     }
 
+    public function share(Request $request, Offer $offer)
+    {
+        $this->authorizeOffer($request, $offer);
+
+        if (empty($offer->public_token)) {
+            $offer->public_token = (string) \Illuminate\Support\Str::uuid();
+            $offer->save();
+        }
+
+        return response()->json(['token' => $offer->public_token]);
+    }
+
     private function validateOffer(Request $request, bool $isCreate): array
     {
         $rules = [
             'customer_id' => [$isCreate ? 'required' : 'sometimes', 'exists:customers,id'],
             'date' => [$isCreate ? 'required' : 'sometimes', 'date'],
             'period' => ['nullable', 'string', 'max:255'],
-            'status' => ['sometimes', 'in:draft,verschickt,angenommen,abgelehnt'],
+            'status' => ['sometimes', 'in:draft,verschickt,angenommen,abgelehnt,storniert'],
             'hourly_rate' => ['sometimes', 'numeric', 'min:0'],
             'hours' => ['sometimes', 'numeric', 'min:0'],
             'items' => ['nullable', 'array'],

@@ -8,9 +8,9 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2, Pencil } from 'lucide-react'
 
 interface RateForm {
   label: string
@@ -37,6 +37,7 @@ type CustomerPayload = {
 export function CustomersPage() {
   const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
+  const [editing, setEditing] = useState<Customer | null>(null)
   const [form, setForm] = useState(emptyForm)
 
   const { data: customers, isLoading } = useQuery<Customer[]>({
@@ -44,11 +45,17 @@ export function CustomersPage() {
     queryFn: async () => (await api.get('/customers')).data,
   })
 
-  const createMutation = useMutation({
-    mutationFn: async (data: CustomerPayload) => api.post('/customers', data),
+  const saveMutation = useMutation({
+    mutationFn: async (data: CustomerPayload) => {
+      if (editing) {
+        return api.patch(`/customers/${editing.id}`, data)
+      }
+      return api.post('/customers', data)
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['customers'] })
       setOpen(false)
+      setEditing(null)
       setForm(emptyForm)
     },
   })
@@ -59,7 +66,7 @@ export function CustomersPage() {
       .filter((r) => r.label.trim() !== '' && r.rate !== '')
       .map((r) => ({ label: r.label.trim(), rate: Number(r.rate) }))
 
-    createMutation.mutate({
+    saveMutation.mutate({
       kundennummer: form.kundennummer,
       name: form.name,
       contact: form.contact,
@@ -67,6 +74,28 @@ export function CustomersPage() {
       hourly_rate: rates.length > 0 ? rates[0].rate : 0,
       tiered_rates: rates,
     })
+  }
+
+  const openCreate = () => {
+    setEditing(null)
+    setForm(emptyForm)
+    setOpen(true)
+  }
+
+  const openEdit = (customer: Customer) => {
+    setEditing(customer)
+    const rates =
+      customer.tiered_rates && customer.tiered_rates.length > 0
+        ? customer.tiered_rates.map((r) => ({ label: r.label, rate: String(r.rate) }))
+        : [{ label: 'Standard', rate: String(customer.hourly_rate) }]
+    setForm({
+      kundennummer: customer.kundennummer,
+      name: customer.name,
+      contact: customer.contact ?? '',
+      notes: customer.notes ?? '',
+      rates: rates.length > 0 ? rates : [{ label: 'Standard', rate: '' }],
+    })
+    setOpen(true)
   }
 
   const addRate = () => {
@@ -87,14 +116,14 @@ export function CustomersPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Kunden</h1>
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger render={<Button />}>
+        <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (!next) { setEditing(null); setForm(emptyForm) } }}>
+          <Button onClick={openCreate}>
             <Plus className="mr-2 h-4 w-4" />
             Neuer Kunde
-          </DialogTrigger>
+          </Button>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Neuer Kunde</DialogTitle>
+              <DialogTitle>{editing ? `Kunde ${editing.name} bearbeiten` : 'Neuer Kunde'}</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
@@ -154,8 +183,8 @@ export function CustomersPage() {
                 <Label htmlFor="notes">Notizen</Label>
                 <Textarea id="notes" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
               </div>
-              <Button type="submit" className="w-full" disabled={createMutation.isPending}>
-                {createMutation.isPending ? 'Speichern...' : 'Speichern'}
+              <Button type="submit" className="w-full" disabled={saveMutation.isPending}>
+                {saveMutation.isPending ? 'Speichern...' : 'Speichern'}
               </Button>
             </form>
           </DialogContent>
@@ -181,6 +210,7 @@ export function CustomersPage() {
                   <TableHead>Name</TableHead>
                   <TableHead>Kontakt</TableHead>
                   <TableHead>Stundensatz</TableHead>
+                  <TableHead className="text-right">Aktionen</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -193,6 +223,11 @@ export function CustomersPage() {
                       {customer.tiered_rates && customer.tiered_rates.length > 0
                         ? customer.tiered_rates.map((r) => `${r.label}: ${Number(r.rate).toFixed(2)} €`).join(', ')
                         : `${Number(customer.hourly_rate).toFixed(2)} €`}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Button size="sm" variant="ghost" title="Bearbeiten" onClick={() => openEdit(customer)}>
+                        <Pencil className="h-4 w-4" />
+                      </Button>
                     </TableCell>
                   </TableRow>
                 ))}

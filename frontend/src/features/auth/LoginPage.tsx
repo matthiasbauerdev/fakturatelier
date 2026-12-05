@@ -35,8 +35,9 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
+          <img src="/logos/logo-3-wordmark.svg" alt="FAKTURatelier" className="mx-auto mb-2 h-12 w-auto" />
           <CardTitle>{t`Anmelden`}</CardTitle>
-          <CardDescription>{t`Willkommen zurück bei MyOffice`}</CardDescription>
+          <CardDescription>{t`Willkommen zurück bei FAKTURatelier`}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

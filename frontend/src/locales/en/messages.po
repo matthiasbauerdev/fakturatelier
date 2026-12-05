@@ -3,7 +3,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: en\n"
 
-#: src/app/layout/AppLayout.tsx:59
+#: src/app/layout/AppLayout.tsx:60
 msgid "Abmelden"
 msgstr "Log out"
 
@@ -11,17 +11,17 @@ msgstr "Log out"
 msgid "Angebote"
 msgstr "Offers"
 
-#: src/features/auth/LoginPage.tsx:38
-#: src/features/auth/LoginPage.tsx:65
-#: src/features/auth/RegisterPage.tsx:79
+#: src/features/auth/LoginPage.tsx:39
+#: src/features/auth/LoginPage.tsx:66
+#: src/features/auth/RegisterPage.tsx:80
 msgid "Anmelden"
 msgstr "Sign in"
 
-#: src/features/auth/LoginPage.tsx:65
+#: src/features/auth/LoginPage.tsx:66
 msgid "Anmelden..."
 msgstr "Signing in..."
 
-#: src/features/auth/RegisterPage.tsx:77
+#: src/features/auth/RegisterPage.tsx:78
 msgid "Bereits ein Konto?"
 msgstr "Already have an account?"
 
@@ -29,16 +29,17 @@ msgstr "Already have an account?"
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: src/features/auth/LoginPage.tsx:79
+#: src/app/layout/AppLayout.tsx:67
+#: src/features/auth/LoginPage.tsx:80
 msgid "Datenschutz"
 msgstr "Privacy Policy"
 
-#: src/features/auth/RegisterPage.tsx:58
+#: src/features/auth/RegisterPage.tsx:59
 msgid "Dein Name"
 msgstr "Your name"
 
-#: src/features/auth/LoginPage.tsx:45
-#: src/features/auth/RegisterPage.tsx:62
+#: src/features/auth/LoginPage.tsx:46
+#: src/features/auth/RegisterPage.tsx:63
 msgid "E-Mail"
 msgstr "Email"
 
@@ -46,11 +47,12 @@ msgstr "Email"
 msgid "Einstellungen"
 msgstr "Settings"
 
-#: src/features/auth/RegisterPage.tsx:48
-msgid "Erstelle dein MyOffice-Konto"
-msgstr "Create your MyOffice account"
+#: src/features/auth/RegisterPage.tsx:49
+msgid "Erstelle dein FAKTURatelier-Konto"
+msgstr "Create your FAKTURatelier account"
 
-#: src/features/auth/LoginPage.tsx:76
+#: src/app/layout/AppLayout.tsx:64
+#: src/features/auth/LoginPage.tsx:77
 msgid "Impressum"
 msgstr "Imprint"
 
@@ -62,16 +64,16 @@ msgstr "Customers"
 msgid "Login fehlgeschlagen."
 msgstr "Sign-in failed."
 
-#: src/features/auth/LoginPage.tsx:68
+#: src/features/auth/LoginPage.tsx:69
 msgid "Noch kein Konto?"
 msgstr "No account yet?"
 
-#: src/features/auth/LoginPage.tsx:55
-#: src/features/auth/RegisterPage.tsx:66
+#: src/features/auth/LoginPage.tsx:56
+#: src/features/auth/RegisterPage.tsx:67
 msgid "Passwort"
 msgstr "Password"
 
-#: src/features/auth/RegisterPage.tsx:70
+#: src/features/auth/RegisterPage.tsx:71
 msgid "Passwort bestätigen"
 msgstr "Confirm password"
 
@@ -79,13 +81,13 @@ msgstr "Confirm password"
 msgid "Rechnungen"
 msgstr "Invoices"
 
-#: src/features/auth/LoginPage.tsx:70
-#: src/features/auth/RegisterPage.tsx:47
-#: src/features/auth/RegisterPage.tsx:74
+#: src/features/auth/LoginPage.tsx:71
+#: src/features/auth/RegisterPage.tsx:48
+#: src/features/auth/RegisterPage.tsx:75
 msgid "Registrieren"
 msgstr "Register"
 
-#: src/features/auth/RegisterPage.tsx:74
+#: src/features/auth/RegisterPage.tsx:75
 msgid "Registrieren..."
 msgstr "Registering..."
 
@@ -101,10 +103,10 @@ msgstr "Statistics"
 msgid "Vorlagen"
 msgstr "Templates"
 
-#: src/features/auth/LoginPage.tsx:39
-msgid "Willkommen zurück bei MyOffice"
-msgstr "Welcome back to MyOffice"
+#: src/features/auth/LoginPage.tsx:40
+msgid "Willkommen zurück bei FAKTURatelier"
+msgstr "Welcome back to FAKTURatelier"
 
-#: src/features/auth/RegisterPage.tsx:54
+#: src/features/auth/RegisterPage.tsx:55
 msgid "Workspace-Name"
 msgstr "Workspace name"

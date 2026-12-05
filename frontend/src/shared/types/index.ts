@@ -90,7 +90,7 @@ export interface DocumentItem {
   amount: string
 }
 
-export type OfferStatus = 'draft' | 'verschickt' | 'angenommen' | 'abgelehnt'
+export type OfferStatus = 'draft' | 'verschickt' | 'angenommen' | 'abgelehnt' | 'storniert'
 
 export interface Offer {
   id: number
@@ -103,6 +103,7 @@ export interface Offer {
   hours: string
   amount: string
   status: OfferStatus
+  public_token?: string | null
   document_template_id?: number | null
   custom_fields?: Record<string, string> | null
   customer?: Customer
@@ -110,7 +111,15 @@ export interface Offer {
   documentTemplate?: DocumentTemplate | null
 }
 
-export type InvoiceStatus = 'vorbereitet' | 'verschickt' | 'bezahlt'
+export type InvoiceStatus = 'vorbereitet' | 'verschickt' | 'bezahlt' | 'storniert'
+
+export interface InvoicePayment {
+  id: number
+  invoice_id: number
+  date: string
+  amount: string
+  note?: string | null
+}
 
 export interface Invoice {
   id: number
@@ -119,21 +128,60 @@ export interface Invoice {
   offer_id?: number | null
   number: string
   date: string
+  due_date?: string | null
+  paid_at?: string | null
   hourly_rate: string
   hours: string
   amount: string
   status: InvoiceStatus
+  storno_of_id?: number | null
+  storno_reason?: string | null
   document_template_id?: number | null
   custom_fields?: Record<string, string> | null
   customer?: Customer
   offer?: Offer | null
   items?: DocumentItem[]
+  payments?: InvoicePayment[]
+  stornoOf?: Invoice | null
   documentTemplate?: DocumentTemplate | null
+}
+
+export interface CatalogItem {
+  id: number
+  workspace_id: number
+  description: string
+  unit?: string | null
+  unit_price: string
+}
+
+export interface TextTemplate {
+  id: number
+  workspace_id: number
+  name: string
+  content: string
+}
+
+export interface ReceivableItem {
+  id: number
+  number: string
+  date: string
+  due_date: string
+  amount: number
+  paid_amount: number
+  remaining: number
+  overdue_days: number
+  customer_name?: string | null
+  customer_kundennummer?: string | null
 }
 
 export interface DashboardSummary {
   offers: Record<string, { count: number; total: string }>
   invoices: Record<string, { count: number; total: string }>
+  receivables: {
+    total: number
+    count: number
+    items: ReceivableItem[]
+  }
 }
 
 export interface StatusAggregate {

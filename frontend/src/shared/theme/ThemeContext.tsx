@@ -11,7 +11,7 @@ interface ThemeState {
 }
 
 const ThemeContext = createContext<ThemeState | undefined>(undefined)
-const STORAGE_KEY = 'myoffice-theme'
+const STORAGE_KEY = 'fakturatelier-theme'
 
 interface StoredTheme {
   mode?: ThemeMode

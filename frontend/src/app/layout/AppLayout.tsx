@@ -30,8 +30,9 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="border-b p-4">
-        <h1 className="text-lg font-semibold">{workspace?.name ?? 'MyOffice'}</h1>
+      <div className="flex items-center gap-3 border-b p-4">
+        <img src="/logos/logo-4-atelier.svg" alt="FAKTURatelier" className="h-10 w-10 shrink-0" />
+        <h1 className="truncate text-lg font-semibold">{workspace?.name ?? 'FAKTURatelier'}</h1>
       </div>
       <nav className="flex-1 space-y-1 p-4">
         {navItems.map((item) => (

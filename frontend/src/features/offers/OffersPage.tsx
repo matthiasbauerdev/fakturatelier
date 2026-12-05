@@ -7,11 +7,11 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Plus, Check, X, Receipt, FileDown } from 'lucide-react'
+import { Plus, Check, X, Receipt, FileDown, Pencil, Link2, CheckCheck } from 'lucide-react'
 import { downloadPdf } from '@/shared/utils/download'
 import { formatDate } from '@/shared/utils/format'
 import { ItemsEditor, type ItemForm } from '@/features/shared/ItemsEditor'
@@ -25,6 +25,7 @@ const statusLabels: Record<OfferStatus, string> = {
   verschickt: 'Verschickt',
   angenommen: 'Angenommen',
   abgelehnt: 'Abgelehnt',
+  storniert: 'Storniert',
 }
 
 const statusColors: Record<OfferStatus, string> = {
@@ -32,6 +33,7 @@ const statusColors: Record<OfferStatus, string> = {
   verschickt: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
   angenommen: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
   abgelehnt: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+  storniert: 'bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
 }
 
 const statusOptions = [
@@ -43,21 +45,64 @@ const statusOptions = [
   })),
 ]
 
+interface OfferForm {
+  customer_id: string
+  date: string
+  period: string
+  document_template_id: string
+  custom_fields: Record<string, string>
+  items: ItemForm[]
+}
 
-const emptyForm = {
+const emptyForm: OfferForm = {
   customer_id: '',
   date: new Date().toISOString().split('T')[0],
   period: '',
   document_template_id: '',
-  custom_fields: {} as Record<string, string>,
-  items: [{ description: '', quantity: '1', unit_price: '' }] as ItemForm[],
+  custom_fields: {},
+  items: [{ description: '', quantity: '1', unit_price: '' }],
+}
+
+function offerToForm(offer: Offer): OfferForm {
+  return {
+    customer_id: String(offer.customer_id),
+    date: offer.date,
+    period: offer.period ?? '',
+    document_template_id: offer.document_template_id ? String(offer.document_template_id) : '',
+    custom_fields: offer.custom_fields ?? {},
+    items:
+      offer.items && offer.items.length > 0
+        ? offer.items.map((item) => ({
+            description: item.description,
+            quantity: String(item.quantity),
+            unit_price: String(item.unit_price),
+          }))
+        : [{ description: '', quantity: String(offer.hours || '1'), unit_price: String(offer.hourly_rate || '') }],
+  }
+}
+
+function buildPayload(form: OfferForm) {
+  return {
+    customer_id: Number(form.customer_id),
+    date: form.date,
+    period: form.period || null,
+    document_template_id: form.document_template_id ? Number(form.document_template_id) : null,
+    custom_fields: form.custom_fields,
+    items: form.items.map((item) => ({
+      description: item.description,
+      quantity: Number(item.quantity),
+      unit_price: Number(item.unit_price),
+    })),
+  }
 }
 
 export function OffersPage() {
   const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
+  const [editing, setEditing] = useState<Offer | null>(null)
   const [showYouTrack, setShowYouTrack] = useState(false)
-  const [form, setForm] = useState(emptyForm)
+  const [copiedId, setCopiedId] = useState<number | null>(null)
+  const [form, setForm] = useState<OfferForm>(emptyForm)
   const [filters, setFilters] = useState({
     search: '',
     status: 'all',
@@ -144,23 +189,20 @@ export function OffersPage() {
     return sorted
   }, [offers, filters])
 
-  const createMutation = useMutation({
-    mutationFn: async (data: typeof form) =>
-      api.post('/offers', {
-        ...data,
-        customer_id: Number(data.customer_id),
-        document_template_id: data.document_template_id ? Number(data.document_template_id) : null,
-        custom_fields: data.custom_fields,
-        items: data.items.map((item) => ({
-          description: item.description,
-          quantity: Number(item.quantity),
-          unit_price: Number(item.unit_price),
-        })),
-      }),
+  const saveMutation = useMutation({
+    mutationFn: async (data: OfferForm) => {
+      const payload = buildPayload(data)
+      if (editing) {
+        return api.patch(`/offers/${editing.id}`, payload)
+      }
+      return api.post('/offers', payload)
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['offers'] })
       setOpen(false)
+      setEditing(null)
       setForm(emptyForm)
+      setShowYouTrack(false)
     },
   })
 
@@ -178,9 +220,37 @@ export function OffersPage() {
     },
   })
 
+  const shareMutation = useMutation({
+    mutationFn: async (offerId: number) => (await api.post(`/offers/${offerId}/share`)).data as { token: string },
+    onSuccess: async (data, offerId) => {
+      const url = `${window.location.origin}/angebot/${data.token}`
+      try {
+        await navigator.clipboard.writeText(url)
+        setCopiedId(offerId)
+        setTimeout(() => setCopiedId(null), 2000)
+      } catch {
+        window.prompt('Angebotslink kopieren:', url)
+      }
+    },
+  })
+
+  const openCreate = () => {
+    setEditing(null)
+    setForm(emptyForm)
+    setShowYouTrack(false)
+    setOpen(true)
+  }
+
+  const openEdit = (offer: Offer) => {
+    setEditing(offer)
+    setForm(offerToForm(offer))
+    setShowYouTrack(false)
+    setOpen(true)
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    createMutation.mutate(form)
+    saveMutation.mutate(form)
   }
 
   const formatCurrency = (value: string | number) =>
@@ -190,14 +260,14 @@ export function OffersPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Angebote</h1>
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger render={<Button />}>
+        <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (!next) { setEditing(null); setForm(emptyForm) } }}>
+          <Button onClick={openCreate}>
             <Plus className="mr-2 h-4 w-4" />
             Neues Angebot
-          </DialogTrigger>
-          <DialogContent>
+          </Button>
+          <DialogContent className="max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Neues Angebot</DialogTitle>
+              <DialogTitle>{editing ? `Angebot ${editing.number} bearbeiten` : 'Neues Angebot'}</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
@@ -251,8 +321,8 @@ export function OffersPage() {
                   />
                 )}
               </div>
-              <Button type="submit" className="w-full" disabled={createMutation.isPending}>
-                {createMutation.isPending ? 'Speichern...' : 'Speichern'}
+              <Button type="submit" className="w-full" disabled={saveMutation.isPending}>
+                {saveMutation.isPending ? 'Speichern...' : 'Speichern'}
               </Button>
             </form>
           </DialogContent>
@@ -310,13 +380,32 @@ export function OffersPage() {
                       <Badge className={statusColors[offer.status]}>{statusLabels[offer.status]}</Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <div className="flex justify-end gap-2">
+                      <div className="flex justify-end gap-1">
                         <Button
                           size="sm"
                           variant="ghost"
+                          title="PDF"
                           onClick={() => downloadPdf(`/offers/${offer.id}/pdf`, `angebot-${offer.number}.pdf`)}
                         >
                           <FileDown className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          title="Bearbeiten"
+                          onClick={() => openEdit(offer)}
+                          disabled={offer.status === 'storniert'}
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          title={copiedId === offer.id ? 'Link kopiert' : 'Angebotslink kopieren'}
+                          onClick={() => shareMutation.mutate(offer.id)}
+                          disabled={shareMutation.isPending || ['angenommen', 'abgelehnt', 'storniert'].includes(offer.status)}
+                        >
+                          {copiedId === offer.id ? <CheckCheck className="h-4 w-4 text-green-600" /> : <Link2 className="h-4 w-4" />}
                         </Button>
                         {offer.status === 'verschickt' && (
                           <>

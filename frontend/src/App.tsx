@@ -8,6 +8,7 @@ import { RegisterPage } from '@/features/auth/RegisterPage'
 import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { CustomersPage } from '@/features/customers/CustomersPage'
 import { OffersPage } from '@/features/offers/OffersPage'
+import { PublicOfferPage } from '@/features/offers/PublicOfferPage'
 import { InvoicesPage } from '@/features/invoices/InvoicesPage'
 import { SettingsPage } from '@/features/settings/SettingsPage'
 import { StatisticsPage } from '@/features/statistics/StatisticsPage'
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/impressum" element={<ImpressumPage />} />
         <Route path="/datenschutz" element={<DatenschutzPage />} />
+        <Route path="/angebot/:token" element={<PublicOfferPage />} />
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
