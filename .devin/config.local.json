@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(docker run)",
+      "Exec(Select-Object)",
+      "Exec(npm create)",
+      "Exec(npm install)",
+      "Exec(npx)",
+      "Exec(Out-Null)",
+      "Exec(npm ls)",
+      "Exec(npm run)",
+      "Exec(curl)",
+      "Exec($login.token)",
+      "Exec(curl.exe)",
+      "Exec(docker exec)",
+      "Exec(docker ps)"
+    ]
+  }
+}

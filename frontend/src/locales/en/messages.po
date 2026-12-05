@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+#: src/app/layout/AppLayout.tsx:59
+msgid "Abmelden"
+msgstr "Log out"
+
+#: src/app/layout/AppLayout.tsx:20
+msgid "Angebote"
+msgstr "Offers"
+
+#: src/features/auth/LoginPage.tsx:38
+#: src/features/auth/LoginPage.tsx:65
+#: src/features/auth/RegisterPage.tsx:79
+msgid "Anmelden"
+msgstr "Sign in"
+
+#: src/features/auth/LoginPage.tsx:65
+msgid "Anmelden..."
+msgstr "Signing in..."
+
+#: src/features/auth/RegisterPage.tsx:77
+msgid "Bereits ein Konto?"
+msgstr "Already have an account?"
+
+#: src/app/layout/AppLayout.tsx:17
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: src/features/auth/LoginPage.tsx:79
+msgid "Datenschutz"
+msgstr "Privacy Policy"
+
+#: src/features/auth/RegisterPage.tsx:58
+msgid "Dein Name"
+msgstr "Your name"
+
+#: src/features/auth/LoginPage.tsx:45
+#: src/features/auth/RegisterPage.tsx:62
+msgid "E-Mail"
+msgstr "Email"
+
+#: src/app/layout/AppLayout.tsx:23
+msgid "Einstellungen"
+msgstr "Settings"
+
+#: src/features/auth/RegisterPage.tsx:48
+msgid "Erstelle dein MyOffice-Konto"
+msgstr "Create your MyOffice account"
+
+#: src/features/auth/LoginPage.tsx:76
+msgid "Impressum"
+msgstr "Imprint"
+
+#: src/app/layout/AppLayout.tsx:19
+msgid "Kunden"
+msgstr "Customers"
+
+#: src/features/auth/LoginPage.tsx:27
+msgid "Login fehlgeschlagen."
+msgstr "Sign-in failed."
+
+#: src/features/auth/LoginPage.tsx:68
+msgid "Noch kein Konto?"
+msgstr "No account yet?"
+
+#: src/features/auth/LoginPage.tsx:55
+#: src/features/auth/RegisterPage.tsx:66
+msgid "Passwort"
+msgstr "Password"
+
+#: src/features/auth/RegisterPage.tsx:70
+msgid "Passwort bestätigen"
+msgstr "Confirm password"
+
+#: src/app/layout/AppLayout.tsx:21
+msgid "Rechnungen"
+msgstr "Invoices"
+
+#: src/features/auth/LoginPage.tsx:70
+#: src/features/auth/RegisterPage.tsx:47
+#: src/features/auth/RegisterPage.tsx:74
+msgid "Registrieren"
+msgstr "Register"
+
+#: src/features/auth/RegisterPage.tsx:74
+msgid "Registrieren..."
+msgstr "Registering..."
+
+#: src/features/auth/RegisterPage.tsx:36
+msgid "Registrierung fehlgeschlagen."
+msgstr "Registration failed."
+
+#: src/app/layout/AppLayout.tsx:18
+msgid "Statistik"
+msgstr "Statistics"
+
+#: src/app/layout/AppLayout.tsx:22
+msgid "Vorlagen"
+msgstr "Templates"
+
+#: src/features/auth/LoginPage.tsx:39
+msgid "Willkommen zurück bei MyOffice"
+msgstr "Welcome back to MyOffice"
+
+#: src/features/auth/RegisterPage.tsx:54
+msgid "Workspace-Name"
+msgstr "Workspace name"
